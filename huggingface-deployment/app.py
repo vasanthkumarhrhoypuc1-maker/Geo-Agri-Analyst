@@ -311,7 +311,7 @@ This model was trained on the BigEarthNet V2 dataset using:
 - Top 5 predicted classes are shown with confidence scores
 
 ### Links
-- [GitHub Repository](https://github.com/Sudarshan-Hegde/Agri-SR-AL-Net)
+- [GitHub Repository](https://github.com/Sudarshan-Hegde/Agri-SR-AL-Net.git)
 - [BigEarthNet Dataset](http://bigearth.net/)
 """
 
@@ -321,9 +321,9 @@ examples = [
 
 demo = gr.Interface(
     fn=predict,
-    inputs=gr.Image(type="pil", label="Upload Satellite Image"),
+    inputs=gr.Image(label="Upload Satellite Image"),
     outputs=[
-        gr.Image(type="pil", label="Enhanced Image (SR)"),
+        gr.Image(label="Enhanced Image (SR)"),
         gr.Label(num_top_classes=5, label="Land Cover Classification")
     ],
     title=title,

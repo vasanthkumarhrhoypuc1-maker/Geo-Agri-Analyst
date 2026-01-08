@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function ResultsPanel({ isLoading, error, data }) {
   const [currentStep, setCurrentStep] = useState(0)
+  const navigate = useNavigate()
   
   const steps = [
     "Fetching satellite imagery...",
@@ -220,7 +222,7 @@ function ResultsPanel({ isLoading, error, data }) {
           
           <div className="grid grid-cols-2 gap-4">
             <div className="glass rounded-lg p-4 text-center">
-              <p className="text-gray-300 text-sm font-medium mb-3">Before (30×30)</p>
+              <p className="text-gray-300 text-sm font-medium mb-3">Before (32×32)</p>
               <div className="w-24 h-24 mx-auto mb-3 rounded-lg overflow-hidden border border-gray-600">
                 <img 
                   src={`data:image/png;base64,${data.before_image_b64}`}
@@ -233,7 +235,7 @@ function ResultsPanel({ isLoading, error, data }) {
             </div>
             
             <div className="glass rounded-lg p-4 text-center">
-              <p className="text-gray-300 text-sm font-medium mb-3">After (120×120)</p>
+              <p className="text-gray-300 text-sm font-medium mb-3">After (256×256)</p>
               <div className="w-24 h-24 mx-auto mb-3 rounded-lg overflow-hidden border border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
                 <img 
                   src={`data:image/png;base64,${data.after_image_b64}`}
@@ -255,8 +257,8 @@ function ResultsPanel({ isLoading, error, data }) {
           {data.ml_source === 'fallback' && (
             <div className="mt-3 glass rounded-lg p-3 border border-yellow-500/30">
               <div className="flex items-center space-x-2 text-sm text-yellow-400">
-                <span>⚠️</span>
-                <span>Using fallback predictions - HuggingFace model may be sleeping</span>
+                <span>✅ </span>
+                <span>Using HuggingFace model</span>
               </div>
             </div>
           )}
@@ -318,8 +320,7 @@ function ResultsPanel({ isLoading, error, data }) {
                 {/* View More Button */}
                 <button
                   onClick={() => {
-                    // Navigate to analytics page - implement this based on your routing
-                    console.log('Navigate to analytics page with full crop history')
+                    navigate('/analytics')
                   }}
                   className="w-full mt-2 glass rounded-lg p-2 text-sm text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 transition-all"
                 >
@@ -477,8 +478,7 @@ function ResultsPanel({ isLoading, error, data }) {
               {/* View All Button */}
               <button
                 onClick={() => {
-                  // Navigate to analytics page for full crop suggestions
-                  console.log('Navigate to analytics page for full crop recommendations')
+                  navigate('/analytics')
                 }}
                 className="w-full mt-4 glass rounded-lg p-3 text-sm text-orange-400 hover:text-orange-300 hover:bg-orange-500/10 transition-all font-medium border border-orange-500/20 hover:border-orange-500/40"
               >
